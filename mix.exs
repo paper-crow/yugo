@@ -4,14 +4,14 @@ defmodule Yugo.MixProject do
   def project do
     [
       app: :yugo,
-      version: "1.0.2",
+      version: "1.0.3",
       elixir: "~> 1.14",
       start_permanent: Mix.env() == :prod,
       deps: deps(),
       description: "Yugo is an easy and high-level IMAP client library.",
       package: package(),
       name: "Yugo",
-      source_url: "https://github.com/Flying-Toast/yugo",
+      source_url: "https://codeberg.org/Flying-Toast/yugo",
       docs: [
         source_ref: "master",
         main: "readme",
@@ -36,7 +36,7 @@ defmodule Yugo.MixProject do
   defp package do
     [
       licenses: ["MIT"],
-      links: %{"GitHub" => "https://github.com/Flying-Toast/yugo"}
+      links: %{"Codeberg" => "https://codeberg.org/Flying-Toast/yugo"}
     ]
   end
 end
