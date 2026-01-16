@@ -307,6 +307,17 @@ defmodule Yugo.Client do
     |> do_login()
   end
 
+  defp do_login(%{password: {:oauth2, token}} = conn) do
+    auth_token = Base.encode64("user=#{conn.username}\x01auth=Bearer #{token}\x01\x01")
+
+    conn
+    |> send_command(
+      "AUTHENTICATE XOAUTH2 #{auth_token}",
+      &on_login_response/3
+    )
+    |> Map.put(:password, "")
+  end
+
   defp do_login(conn) do
     conn
     |> send_command(
